@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Control Cámara de Fermentación - TECMAQHOR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Control Cámara de Fermentación</h1>
+                <div class="status-indicator">
+                    <span id="connection-status" class="status-badge disconnected">Desconectado</span>
+                    <span id="last-update" class="update-time">--:--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Panel Principal de Sensores -->
+        <section class="sensors-panel">
+            <h2 class="section-title">Sensores</h2>
+            <div class="sensors-grid">
+                <!-- Temperatura Cámara -->
+                <div class="sensor-card temp-card">
+                    <div class="sensor-icon">🌡️</div>
+                    <div class="sensor-info">
+                        <h3 class="sensor-name">Temp. Cámara</h3>
+                        <div class="sensor-value" id="temp-camara">--</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                </div>
+
+                <!-- Temperatura Producto -->
+                <div class="sensor-card temp-card">
+                    <div class="sensor-icon">🥩</div>
+                    <div class="sensor-info">
+                        <h3 class="sensor-name">Temp. Producto</h3>
+                        <div class="sensor-value" id="temp-producto">--</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                </div>
+
+                <!-- Humedad -->
+                <div class="sensor-card humidity-card">
+                    <div class="sensor-icon">💧</div>
+                    <div class="sensor-info">
+                        <h3 class="sensor-name">Humedad</h3>
+                        <div class="sensor-value" id="humedad">--</div>
+                        <div class="sensor-unit">%</div>
+                    </div>
+                </div>
+
+                <!-- Presión Baja -->
+                <div class="sensor-card pressure-card">
+                    <div class="sensor-icon">📉</div>
+                    <div class="sensor-info">
+                        <h3 class="sensor-name">Presión Baja</h3>
+                        <div class="sensor-value" id="presion-baja">--</div>
+                        <div class="sensor-unit">bar</div>
+                    </div>
+                </div>
+
+                <!-- Presión Alta -->
+                <div class="sensor-card pressure-card">
+                    <div class="sensor-icon">📈</div>
+                    <div class="sensor-info">
+                        <h3 class="sensor-name">Presión Alta</h3>
+                        <div class="sensor-value" id="presion-alta">--</div>
+                        <div class="sensor-unit">bar</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de Programa y Estados -->
+        <section class="program-panel">
+            <div class="program-info">
+                <h2 class="section-title">Programa Activo</h2>
+                <div class="program-card">
+                    <div class="program-name" id="modo-nombre">--</div>
+                    <div class="program-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Programa:</span>
+                            <span class="detail-value" id="programa-activo">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Fase:</span>
+                            <span class="detail-value" id="fase-actual">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="states-info">
+                <h2 class="section-title">Estados</h2>
+                <div class="states-grid">
+                    <div class="state-card" id="compresor-card">
+                        <div class="state-icon">⚙️</div>
+                        <div class="state-name">Compresor</div>
+                        <div class="state-status" id="compresor-estado">--</div>
+                    </div>
+                    <div class="state-card" id="ventilador-card">
+                        <div class="state-icon">🌀</div>
+                        <div class="state-name">Ventilador</div>
+                        <div class="state-status" id="ventilador-estado">--</div>
+                    </div>
+                    <div class="state-card" id="puerta-card">
+                        <div class="state-icon">🚪</div>
+                        <div class="state-name">Puerta</div>
+                        <div class="state-status" id="puerta-estado">--</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de Alarmas -->
+        <section class="alarms-panel">
+            <h2 class="section-title">
+                Alarmas
+                <span class="alarm-count" id="alarm-count">0</span>
+            </h2>
+            <div class="alarms-container" id="alarms-container">
+                <div class="no-alarms">No hay alarmas activas</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
